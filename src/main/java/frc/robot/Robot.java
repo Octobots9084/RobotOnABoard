@@ -4,13 +4,14 @@
 
 package frc.robot;
 
+import com.ctre.phoenix6.configs.CANrangeConfiguration;
+import com.ctre.phoenix6.hardware.CANrange;
+
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.Swerve.SwerveStates;
-import frc.robot.Swerve.SwerveSubsystem;
 
 /**
  * The methods in this class are called automatically corresponding to each mode, as described in
@@ -23,8 +24,8 @@ public class Robot extends TimedRobot {
   private final RobotContainer m_robotContainer;
 
   private Superstructure superstructure = Superstructure.setInstance(new Superstructure());
+  private CANrange testrange = new CANrange(3);
 
-  SwerveSubsystem swerve;
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
@@ -33,7 +34,11 @@ public class Robot extends TimedRobot {
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.
     m_robotContainer = new RobotContainer();
-    swerve = SwerveSubsystem.getInstance();
+    CANrangeConfiguration configs = new CANrangeConfiguration();
+    configs.ProximityParams.ProximityThreshold = 1;
+    testrange.getConfigurator().apply(configs);
+    
+ 
   }
 
   /**
@@ -64,9 +69,7 @@ public class Robot extends TimedRobot {
   public void autonomousInit() {
     m_autonomousCommand = m_robotContainer.getAutonomousCommand();
 
-    
-    swerve.wantedState = SwerveStates.IDLE;
-    // schedule the autonomous command (example)
+        // schedule the autonomous command (example)
     if (m_autonomousCommand != null) {
       CommandScheduler.getInstance().schedule(m_autonomousCommand);
     }
@@ -78,7 +81,6 @@ public class Robot extends TimedRobot {
 
   @Override
   public void teleopInit() {
-    swerve.wantedState = SwerveStates.MANUAL;
     // This makes sure that the autonomous stops running when
     // teleop starts running. If you want the autonomous to
     // continue until interrupted by another command, remove
