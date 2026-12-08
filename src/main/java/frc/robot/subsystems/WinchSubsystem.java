@@ -34,6 +34,21 @@ public class WinchSubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
+    log();
+    handleStateTransitions(0);
+    applyStates();
+  }
+
+  public void applyStates() {
+
+  }
+
+  public void handleStateTransitions(int requestedState) {
+
+  }
+
+  public void log() {
+
   }
 
   @Override
