@@ -4,6 +4,10 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class WinchSubsystem extends SubsystemBase {
+
+  public WinchStates currentState;
+  public WinchStates wantedState;
+
   /** Creates a new ExampleSubsystem. */
   public WinchSubsystem() {}
 
@@ -34,6 +38,21 @@ public class WinchSubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
+    log();
+    handleStateTransitions(wantedState);
+    applyStates();
+  }
+
+  public void applyStates() {
+
+  }
+
+  public void handleStateTransitions(WinchStates requestedState) {
+
+  }
+
+  public void log() {
+
   }
 
   @Override

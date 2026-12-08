@@ -1,0 +1,8 @@
+package frc.robot.subsystems;
+
+public enum WinchStates {
+    EXTENDING,
+    IDLE,
+    PULLING;
+    // STATE_WHERE_WINCH_IS_RETRACTING_ROPE_INTO_ITSELF
+}
