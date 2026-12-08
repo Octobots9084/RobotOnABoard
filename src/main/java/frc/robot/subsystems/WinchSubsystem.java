@@ -1,5 +1,8 @@
 package frc.robot.subsystems;
 
+import com.ctre.phoenix6.hardware.CANrange;
+import com.ctre.phoenix6.hardware.TalonFX;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -7,6 +10,9 @@ public class WinchSubsystem extends SubsystemBase {
 
   public WinchStates currentState;
   public WinchStates wantedState;
+
+  private TalonFX testmotor = new TalonFX(1,"krakenbus");
+  private CANrange testRange = new CANrange(3, "krakenbus");
 
   /** Creates a new ExampleSubsystem. */
   public WinchSubsystem() {}
@@ -23,19 +29,19 @@ public class WinchSubsystem extends SubsystemBase {
   public void applyStates() {
     switch (currentState) {
       case EXTENDING:
-        // turn reverse
+        testmotor.set(-1);
         break;
       case PULLING:
-        // turn forward
+        testmotor.set(1);
         break;
       case IDLE:
-        //stop turning
+        testmotor.stopMotor();
         break;
     }
   }
 
-  public void handleStateTransitions(WinchStates requestedState) {
-    switch (requestedState) {
+  public void handleStateTransitions() {
+    switch (wantedsState) {
       case EXTENDING:
         currentState = WinchStates.EXTENDING;
         break;
