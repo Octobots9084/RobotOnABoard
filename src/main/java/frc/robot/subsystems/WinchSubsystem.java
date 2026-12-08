@@ -1,5 +1,7 @@
 package frc.robot.subsystems;
 
+import com.ctre.phoenix6.configs.CANrangeConfiguration;
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfigurator;
 import com.ctre.phoenix6.hardware.CANrange;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -16,7 +18,14 @@ public class WinchSubsystem extends SubsystemBase {
   private CANrange testRange = new CANrange(3, "krakenbus");
 
   /** Creates a new ExampleSubsystem. */
-  private WinchSubsystem() {}
+  private WinchSubsystem() {
+    CANrangeConfiguration canrageConfig = new CANrangeConfiguration();
+    canrageConfig.ProximityParams.ProximityThreshold = 1;
+
+    TalonFXConfiguration talonfxconfig = new TalonFXConfiguration();
+    talonfxconfig.CurrentLimits.StatorCurrentLimit = 10;
+    
+  }
 
   private static WinchSubsystem instance;
 
