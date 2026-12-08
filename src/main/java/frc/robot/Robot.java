@@ -5,7 +5,9 @@
 package frc.robot;
 
 import com.ctre.phoenix6.configs.CANrangeConfiguration;
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.CANrange;
+import com.ctre.phoenix6.hardware.TalonFX;
 
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.XboxController;
@@ -24,7 +26,9 @@ public class Robot extends TimedRobot {
   private final RobotContainer m_robotContainer;
 
   private Superstructure superstructure = Superstructure.setInstance(new Superstructure());
-  private CANrange testrange = new CANrange(3);
+  private CANrange testrange = new CANrange(3, "krakenbus");
+  private TalonFX testmotor = new TalonFX(1,"krakenbus");
+  double lastmeasurment = 0;
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -37,6 +41,11 @@ public class Robot extends TimedRobot {
     CANrangeConfiguration configs = new CANrangeConfiguration();
     configs.ProximityParams.ProximityThreshold = 1;
     testrange.getConfigurator().apply(configs);
+
+    TalonFXConfiguration motor_configs = new TalonFXConfiguration();
+    motor_configs.CurrentLimits.StatorCurrentLimit = 10;
+    testmotor.getConfigurator().apply(motor_configs);
+
     
  
   }
@@ -97,22 +106,25 @@ public class Robot extends TimedRobot {
 
   @Override
   public void teleopPeriodic() {
-    // Read left stick Y-axis (-1.0 to 1.0); invert if forward pushes negative
-    double speed = -m_controller.getLeftX();
-
-    // Small deadband so stick drift doesn't creep the motor
-    if (Math.abs(speed) < 0.05) {
-      speed = 0.0;
+    double currentdistance = testrange.getDistance().getValueAsDouble();
+    System.out.println("distance: " + currentdistance);
+    double speed = (currentdistance - lastmeasurment)/20.0*1000;
+    System.out.println("speed: " + speed);
+    if (speed < -0.5){
+      testmotor.setVoltage(-1);
     }
-
-    m_motor.set(speed);
-    n_motor.set(-speed);
+    else if(speed > 0.5){
+      testmotor.setVoltage(1);
+    }
+    else{
+      testmotor.stopMotor();
+    }
+    lastmeasurment = currentdistance;
   }
 
   @Override
   public void disabledInit() {
-    m_motor.stopMotor();
-    n_motor.stopMotor();
+    testmotor.stopMotor();
   }
 
   @Override
