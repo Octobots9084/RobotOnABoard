@@ -19,12 +19,12 @@ public class WinchSubsystem extends SubsystemBase {
 
   /** Creates a new ExampleSubsystem. */
   private WinchSubsystem() {
-    CANrangeConfiguration canrageConfig = new CANrangeConfiguration();
-    canrageConfig.ProximityParams.ProximityThreshold = 1;
+    CANrangeConfiguration canrangeConfig = new CANrangeConfiguration();
+    canrangeConfig.ProximityParams.ProximityThreshold = 1;
 
     TalonFXConfiguration talonfxconfig = new TalonFXConfiguration();
     talonfxconfig.CurrentLimits.StatorCurrentLimit = 10;
-    
+
   }
 
   private static WinchSubsystem instance;
