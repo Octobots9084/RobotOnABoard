@@ -11,29 +11,6 @@ public class WinchSubsystem extends SubsystemBase {
   /** Creates a new ExampleSubsystem. */
   public WinchSubsystem() {}
 
-  /**
-   * Example command factory method.
-   *
-   * @return a command
-   */
-  public Command exampleMethodCommand() {
-    // Inline construction of command goes here.
-    // Subsystem::RunOnce implicitly requires `this` subsystem.
-    return runOnce(
-        () -> {
-          /* one-time action goes here */
-        });
-  }
-
-  /**
-   * An example method querying a boolean state of the subsystem (for example, a digital sensor).
-   *
-   * @return value of some boolean subsystem state, such as a digital sensor.
-   */
-  public boolean exampleCondition() {
-    // Query some boolean state, such as a digital sensor.
-    return false;
-  }
 
   @Override
   public void periodic() {
@@ -44,11 +21,31 @@ public class WinchSubsystem extends SubsystemBase {
   }
 
   public void applyStates() {
-
+    switch (currentState) {
+      case EXTENDING:
+        // turn reverse
+        break;
+      case PULLING:
+        // turn forward
+        break;
+      case IDLE:
+        //stop turning
+        break;
+    }
   }
 
   public void handleStateTransitions(WinchStates requestedState) {
-
+    switch (requestedState) {
+      case EXTENDING:
+        currentState = WinchStates.EXTENDING;
+        break;
+      case PULLING:
+        currentState = WinchStates.PULLING;
+        break;
+      case IDLE:
+        currentState = WinchStates.IDLE;
+        break;
+    }
   }
 
   public void log() {

@@ -26,8 +26,6 @@ public class Robot extends TimedRobot {
   private final RobotContainer m_robotContainer;
 
   private Superstructure superstructure = Superstructure.setInstance(new Superstructure());
-  private CANrange testrange = new CANrange(3, "krakenbus");
-  private TalonFX testmotor = new TalonFX(1,"krakenbus");
   double lastmeasurment = 0;
 
   /**
@@ -38,16 +36,6 @@ public class Robot extends TimedRobot {
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.
     m_robotContainer = new RobotContainer();
-    CANrangeConfiguration configs = new CANrangeConfiguration();
-    configs.ProximityParams.ProximityThreshold = 1;
-    testrange.getConfigurator().apply(configs);
-
-    TalonFXConfiguration motor_configs = new TalonFXConfiguration();
-    motor_configs.CurrentLimits.StatorCurrentLimit = 10;
-    testmotor.getConfigurator().apply(motor_configs);
-
-    
- 
   }
 
   /**
@@ -100,31 +88,14 @@ public class Robot extends TimedRobot {
   }
 
   /** This function is called periodically during operator control. */
-  private final PWMSparkMax m_motor = new PWMSparkMax(0);
-  private final PWMSparkMax n_motor = new PWMSparkMax(1);
   private final XboxController m_controller = new XboxController(0);
 
   @Override
   public void teleopPeriodic() {
-    double currentdistance = testrange.getDistance().getValueAsDouble();
-    System.out.println("distance: " + currentdistance);
-    double speed = (currentdistance - lastmeasurment)/20.0*1000;
-    System.out.println("speed: " + speed);
-    if (speed < -0.5){
-      testmotor.setVoltage(-1);
-    }
-    else if(speed > 0.5){
-      testmotor.setVoltage(1);
-    }
-    else{
-      testmotor.stopMotor();
-    }
-    lastmeasurment = currentdistance;
   }
 
   @Override
   public void disabledInit() {
-    testmotor.stopMotor();
   }
 
   @Override
