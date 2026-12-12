@@ -15,6 +15,9 @@ import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
+import frc.robot.subsystems.WinchSubsystem;
+import frc.robot.subsystems.WinchStates;
+
 /**
  * The methods in this class are called automatically corresponding to each mode, as described in
  * the TimedRobot documentation. If you change the name of this class or the package after creating
@@ -85,6 +88,7 @@ public class Robot extends TimedRobot {
     if (m_autonomousCommand != null) {
       m_autonomousCommand.cancel();
     }
+    WinchSubsystem.getInstance().wantedState = WinchStates.PULLING;
   }
 
   /** This function is called periodically during operator control. */
@@ -96,6 +100,7 @@ public class Robot extends TimedRobot {
 
   @Override
   public void disabledInit() {
+    WinchSubsystem.getInstance().wantedState = WinchStates.IDLE;
   }
 
   @Override
