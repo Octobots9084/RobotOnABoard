@@ -50,6 +50,9 @@ public class WinchSubsystem extends SubsystemBase {
     switch (currentState) {
       case EXTENDING:
         testmotor.set(-1);
+        if (testRange.getDistance().getValueAsDouble() > 0.75) {
+          wantedState = WinchStates.IDLE;
+        }
         break;
       case PULLING:
         testmotor.set(1);
