@@ -6,8 +6,11 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfigurator;
 import com.ctre.phoenix6.hardware.CANrange;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.fasterxml.jackson.core.util.Separators.Spacing;
+
 import java.util.ArrayList;
 
+import edu.wpi.first.hal.SPIJNI;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -16,6 +19,7 @@ public class WinchSubsystem extends SubsystemBase {
 
   public WinchStates currentState;
   public WinchStates wantedState;
+  public int timer = 0;
 
   private CANBus krakenbus = new CANBus("krakenbus");
 
@@ -57,6 +61,7 @@ public class WinchSubsystem extends SubsystemBase {
     }
     boolean tweaking = tweaking(lastDistances);
     SmartDashboard.putBoolean("tweaking", tweaking);
+    makeItGoSpin();
     switch (currentState) {
       case EXTENDING:
         if (distance < 0.6 || tweaking) {
@@ -94,6 +99,9 @@ public class WinchSubsystem extends SubsystemBase {
       case IDLE:
         currentState = WinchStates.IDLE;
         break;
+       case SPIN:
+        currentState = WinchStates.SPIN;
+        break;  
     }
   }
 
@@ -122,5 +130,17 @@ public class WinchSubsystem extends SubsystemBase {
   @Override
   public void simulationPeriodic() {
     // This method will be called once per scheduler run during simulation
+  }
+
+  public void makeItGoSpin() {
+    if(currentState == WinchStates.IDLE && testmotor.getRotorVelocity().getValueAsDouble() > 0) {
+        wantedState = WinchStates.SPIN;
+    } else if (currentState == WinchStates.SPIN) {
+      testmotor.set(0.1);
+        timer++;
+        if (timer > 100) {
+          wantedState = WinchStates.IDLE;
+        }
+      }
   }
 }
